@@ -1,0 +1,378 @@
+[
+  {
+    "id": "African Violet (Saintpaulia ionantha)",
+    "name_pl": "Fiołek afrykański (Saintpaulia)",
+    "short_desc": "Niska, obficie kwitnąca roślina doniczkowa o miękkich, omszonych liściach.",
+    "light": "Jasne, rozproszone światło, bez ostrego słońca.",
+    "water": "Podlewaj umiarkowanie, najlepiej od dołu, nie mocząc liści.",
+    "temperature": "18–24°C, unikać przeciągów i nagłych zmian."
+  },
+  {
+    "id": "Aloe Vera",
+    "name_pl": "Aloes zwyczajny",
+    "short_desc": "Sukulent o mięsistych liściach, dobrze znoszący przesuszenie.",
+    "light": "Dużo światła, może stać na pełnym słońcu przy stopniowym przyzwyczajaniu.",
+    "water": "Podlewaj rzadko, dopiero gdy ziemia całkowicie przeschnie.",
+    "temperature": "18–30°C, nie wystawiać na mróz."
+  },
+  {
+    "id": "Anthurium (Anthurium andraeanum)",
+    "name_pl": "Anturium",
+    "short_desc": "Roślina o dekoracyjnych, błyszczących liściach i trwałych, kolorowych pochwach kwiatostanowych.",
+    "light": "Jasne miejsce bez bezpośredniego słońca.",
+    "water": "Podlewaj regularnie, utrzymując lekko wilgotne podłoże, ale bez zastojów wody.",
+    "temperature": "18–26°C, lubi wysoką wilgotność powietrza."
+  },
+  {
+    "id": "Areca Palm (Dypsis lutescens)",
+    "name_pl": "Palma areka",
+    "short_desc": "Smukła palma o pierzastych liściach, często używana jako roślina salonowa.",
+    "light": "Jasne, rozproszone światło; toleruje lekki półcień.",
+    "water": "Podlewaj, gdy wierzchnia warstwa ziemi przeschnie; nie dopuść do przelania.",
+    "temperature": "18–24°C, nie lubi zimnych przeciągów."
+  },
+  {
+    "id": "Asparagus Fern (Asparagus setaceus)",
+    "name_pl": "Szparag pierzasty",
+    "short_desc": "Delikatna roślina o pierzastych, igiełkowatych pędach przypominających paproć.",
+    "light": "Jasne miejsce z rozproszonym światłem lub półcień.",
+    "water": "Podłoże lekko wilgotne, podlewaj regularnie i zraszaj liście.",
+    "temperature": "18–24°C, zimą może stać nieco chłodniej."
+  },
+  {
+    "id": "Begonia (Begonia spp.)",
+    "name_pl": "Begonia",
+    "short_desc": "Zróżnicowana grupa roślin o ozdobnych liściach i/lub barwnych kwiatach.",
+    "light": "Jasne, rozproszone światło; unikaj ostrego słońca.",
+    "water": "Podlewaj umiarkowanie, nie dopuszczając do długiego przesuszenia ani przelania.",
+    "temperature": "18–24°C, nie lubi zimnych przeciągów."
+  },
+  {
+    "id": "Bird of Paradise (Strelitzia reginae)",
+    "name_pl": "Strelicja królewska",
+    "short_desc": "Okazała roślina o dużych liściach i egzotycznych, ptasich kwiatach.",
+    "light": "Bardzo jasne stanowisko, dużo rozproszonego światła.",
+    "water": "Podlewaj obficie w sezonie, zimą umiarkowanie, gdy wierzch podłoża przeschnie.",
+    "temperature": "18–28°C, znosi krótkie spadki do ok. 13°C."
+  },
+  {
+    "id": "Birds Nest Fern (Asplenium nidus)",
+    "name_pl": "Zanokcica gniazdowa",
+    "short_desc": "Paproć o szerokich, błyszczących liściach tworzących lejkowatą rozetę.",
+    "light": "Półcień do jasnego, rozproszonego światła.",
+    "water": "Podłoże stale lekko wilgotne, lubi wysoką wilgotność powietrza.",
+    "temperature": "18–24°C, wrażliwa na suche powietrze i przeciągi."
+  },
+  {
+    "id": "Boston Fern (Nephrolepis exaltata)",
+    "name_pl": "Nefrolepis wyniosły (paproć bostońska)",
+    "short_desc": "Klasyczna paproć o długich, zwieszających się liściach.",
+    "light": "Jasny półcień, bez bezpośredniego słońca.",
+    "water": "Ziemia stale lekko wilgotna, częste zraszanie liści.",
+    "temperature": "16–24°C, źle znosi suche powietrze."
+  },
+  {
+    "id": "Calathea",
+    "name_pl": "Kalatea",
+    "short_desc": "Roślina o dekoracyjnych, wzorzystych liściach, często poruszających się w ciągu dnia.",
+    "light": "Półcień do jasnego, rozproszonego światła.",
+    "water": "Podłoże lekko wilgotne, najlepiej miękką, odstana wodą.",
+    "temperature": "18–26°C, wymaga wysokiej wilgotności powietrza."
+  },
+  {
+    "id": "Cast Iron Plant (Aspidistra elatior)",
+    "name_pl": "Żelazna roślina (aspidistra)",
+    "short_desc": "Bardzo odporna roślina o długich, ciemnozielonych liściach.",
+    "light": "Półcień do cienia, znosi słabe oświetlenie.",
+    "water": "Podlewaj umiarkowanie, pozwalając ziemi lekko przeschnąć.",
+    "temperature": "10–24°C, dobrze znosi chłodniejsze pomieszczenia."
+  },
+  {
+    "id": "Chinese Money Plant (Pilea peperomioides)",
+    "name_pl": "Pilea peperomioides (pieniążek)",
+    "short_desc": "Roślina o okrągłych liściach na długich ogonkach, popularna jako „pieniążek”.",
+    "light": "Jasne, rozproszone światło.",
+    "water": "Podlewaj, gdy wierzchnia warstwa ziemi przeschnie.",
+    "temperature": "16–24°C, unikać zimnych przeciągów."
+  },
+  {
+    "id": "Chinese evergreen (Aglaonema)",
+    "name_pl": "Aglaonema",
+    "short_desc": "Roślina o ozdobnych, często pstrych liściach, dobrze znosząca półcień.",
+    "light": "Półcień do jasnego, rozproszonego światła.",
+    "water": "Gleba lekko wilgotna, unikaj przesuszenia i przelania.",
+    "temperature": "18–26°C, nie lubi chłodu."
+  },
+  {
+    "id": "Christmas Cactus (Schlumbergera bridgesii)",
+    "name_pl": "Kaktus bożonarodzeniowy",
+    "short_desc": "Sukulenty epifit o segmentowanych pędach, kwitnący zimą.",
+    "light": "Jasne, rozproszone światło.",
+    "water": "Podlewaj umiarkowanie, pozwalając wierzchniej warstwie przeschnąć.",
+    "temperature": "15–23°C, w okresie pąkowania nie przestawiaj doniczki."
+  },
+  {
+    "id": "Chrysanthemum",
+    "name_pl": "Chryzantema",
+    "short_desc": "Roślina o licznych, barwnych koszyczkach kwiatowych.",
+    "light": "Jasne stanowisko, dużo światła.",
+    "water": "Podlewaj regularnie, by podłoże było lekko wilgotne.",
+    "temperature": "10–20°C, chłodniejsze miejsce przedłuża kwitnienie."
+  },
+  {
+    "id": "Ctenanthe",
+    "name_pl": "Ctenanthe",
+    "short_desc": "Roślina o dekoracyjnych, często paskowanych liściach, spokrewniona z kalateą.",
+    "light": "Półcień do jasnego, rozproszonego światła.",
+    "water": "Podłoże lekko wilgotne, lubi miękką wodę i wysoką wilgotność.",
+    "temperature": "18–26°C, nie lubi zimna."
+  },
+  {
+    "id": "Daffodils (Narcissus spp.)",
+    "name_pl": "Narcyzy",
+    "short_desc": "Cebulowe rośliny o żółtych lub białych, pachnących kwiatach.",
+    "light": "Jasne, słoneczne stanowisko.",
+    "water": "Podlewaj umiarkowanie, nie przelewaj cebul.",
+    "temperature": "Preferują chłód; po przekwitnięciu cebule przechowuj w suchym miejscu."
+  },
+  {
+    "id": "Dracaena",
+    "name_pl": "Dracena",
+    "short_desc": "Roślina o sztywnych liściach, często paskowanych, rosnąca w formie pnia.",
+    "light": "Jasne, rozproszone światło; toleruje półcień.",
+    "water": "Podlewaj, gdy wierzchnia warstwa ziemi przeschnie.",
+    "temperature": "18–26°C, nie lubi zimnego powietrza."
+  },
+  {
+    "id": "Dumb Cane (Dieffenbachia spp.)",
+    "name_pl": "Difenbachia",
+    "short_desc": "Roślina o dużych, pstrych liściach; części są trujące po zjedzeniu.",
+    "light": "Jasne, rozproszone światło.",
+    "water": "Utrzymuj lekko wilgotne podłoże, bez zastoin wody.",
+    "temperature": "18–26°C, unikać przeciągów."
+  },
+  {
+    "id": "Elephant Ear (Alocasia spp.)",
+    "name_pl": "Alokazja (ucho słonia)",
+    "short_desc": "Okazała roślina o dużych, strzałkowatych liściach.",
+    "light": "Jasne, rozproszone światło.",
+    "water": "Podłoże stale lekko wilgotne, lubi wysoką wilgotność powietrza.",
+    "temperature": "18–26°C, wrażliwa na chłód i suche powietrze."
+  },
+  {
+    "id": "English Ivy (Hedera helix)",
+    "name_pl": "Bluszcz pospolity",
+    "short_desc": "Pnącze o zimozielonych liściach, nadaje się także do wiszących donic.",
+    "light": "Od półcienia do jasnego miejsca, bez ostrego słońca.",
+    "water": "Podlewaj umiarkowanie, nie dopuszczaj do całkowitego przesuszenia.",
+    "temperature": "10–20°C, chłodniejsze miejsca sprzyjają zdrowemu wzrostowi."
+  },
+  {
+    "id": "Hyacinth (Hyacinthus orientalis)",
+    "name_pl": "Hiacynt",
+    "short_desc": "Cebulowa roślina o silnie pachnących, gęstych kwiatostanach.",
+    "light": "Jasne, słoneczne stanowisko.",
+    "water": "Podlewaj umiarkowanie, nie przelewaj cebuli.",
+    "temperature": "Lubi chłód; w mieszkaniu najlepiej 12–18°C."
+  },
+  {
+    "id": "Iron Cross begonia (Begonia masoniana)",
+    "name_pl": "Begonia 'Iron Cross'",
+    "short_desc": "Begonia o charakterystycznych liściach z ciemnym krzyżowym wzorem.",
+    "light": "Jasne, rozproszone światło.",
+    "water": "Podłoże lekko wilgotne, unikaj moczenia liści.",
+    "temperature": "18–24°C, nie lubi przeciągów."
+  },
+  {
+    "id": "Jade plant (Crassula ovata)",
+    "name_pl": "Grubosz jajowaty (drzewko szczęścia)",
+    "short_desc": "Sukulent o grubych liściach, łatwy w uprawie.",
+    "light": "Jasne, słoneczne stanowisko.",
+    "water": "Podlewaj rzadko, gdy ziemia dobrze przeschnie.",
+    "temperature": "15–25°C, zimą może stać chłodniej przy ograniczonym podlewaniu."
+  },
+  {
+    "id": "Kalanchoe",
+    "name_pl": "Kalanchoe",
+    "short_desc": "Niewysoki sukulent o grubych liściach i drobnych kwiatach w baldachach.",
+    "light": "Jasne, słoneczne stanowisko.",
+    "water": "Podlewaj umiarkowanie, pozwalając ziemi przeschnąć między podlewaniami.",
+    "temperature": "18–24°C, nie lubi mrozów."
+  },
+  {
+    "id": "Lilium (Hemerocallis)",
+    "name_pl": "Lilia / liliowiec",
+    "short_desc": "Bylina o dużych, efektownych kwiatach, często pachnących.",
+    "light": "Jasne, słoneczne miejsce.",
+    "water": "Podlewaj regularnie, ale unikaj zastoin wody.",
+    "temperature": "Preferuje umiarkowane temperatury; w gruncie zimuje w zależności od gatunku."
+  },
+  {
+    "id": "Lily of the valley (Convallaria majalis)",
+    "name_pl": "Konwalia majowa",
+    "short_desc": "Niska bylina o białych, silnie pachnących dzwonkowatych kwiatach.",
+    "light": "Półcień lub cień.",
+    "water": "Podłoże wilgotne, nie dopuszczaj do całkowitego wyschnięcia.",
+    "temperature": "Roślina ogrodowa, dobrze zimuje w gruncie."
+  },
+  {
+    "id": "Money Tree (Pachira aquatica)",
+    "name_pl": "Pachira wodna (drzewko pieniędzy)",
+    "short_desc": "Drzewko o błyszczących liściach, często z plecionym pniem.",
+    "light": "Jasne, rozproszone światło; unikać ostrego słońca.",
+    "water": "Podlewaj, gdy wierzchnia warstwa ziemi przeschnie; nie lubi przelania.",
+    "temperature": "18–26°C, nie wystawiać na zimne przeciągi."
+  },
+  {
+    "id": "Monstera Deliciosa (Monstera deliciosa)",
+    "name_pl": "Monstera dziurawa",
+    "short_desc": "Duża roślina o charakterystycznie dziurawionych liściach.",
+    "light": "Jasne, rozproszone światło; toleruje półcień.",
+    "water": "Podlewaj, gdy wierzch podłoża przeschnie; lubi zraszanie.",
+    "temperature": "18–26°C, nie lubi chłodu."
+  },
+  {
+    "id": "Orchid",
+    "name_pl": "Storczyk (głównie Phalaenopsis)",
+    "short_desc": "Popularna roślina kwitnąca o długotrwałych, dekoracyjnych kwiatach.",
+    "light": "Jasne, rozproszone światło, bez ostrego południowego słońca.",
+    "water": "Podlewaj rzadko, przepłukując podłoże; nie pozostawiaj wody w osłonce.",
+    "temperature": "18–25°C, lubi wysoką wilgotność powietrza."
+  },
+  {
+    "id": "Parlor Palm (Chamaedorea elegans)",
+    "name_pl": "Chamedora wytworna",
+    "short_desc": "Nieduża palma pokojowa o delikatnych, pierzastych liściach.",
+    "light": "Półcień do jasnego, rozproszonego światła.",
+    "water": "Podłoże lekko wilgotne, podlewaj umiarkowanie.",
+    "temperature": "18–24°C, nie lubi zimnych przeciągów."
+  },
+  {
+    "id": "Peace lily",
+    "name_pl": "Skrzydłokwiat",
+    "short_desc": "Roślina o błyszczących liściach i białych pochwach kwiatostanowych.",
+    "light": "Półcień do jasnego, rozproszonego światła.",
+    "water": "Ziemia stale lekko wilgotna; wrażliwy na przesuszenie.",
+    "temperature": "18–26°C, lubi wysoką wilgotność powietrza."
+  },
+  {
+    "id": "Poinsettia (Euphorbia pulcherrima)",
+    "name_pl": "Gwiazda betlejemska",
+    "short_desc": "Roślina o barwnych przykwiatkach, popularna w okresie świątecznym.",
+    "light": "Jasne, rozproszone światło.",
+    "water": "Podlewaj umiarkowanie, nie dopuszczaj do przesuszenia ani przelania.",
+    "temperature": "18–24°C, wrażliwa na zimno i przeciągi."
+  },
+  {
+    "id": "Polka Dot Plant (Hypoestes phyllostachya)",
+    "name_pl": "Hypoestes (roślina nakrapiana)",
+    "short_desc": "Niewielka roślina o liściach w kolorowe kropki.",
+    "light": "Jasne, rozproszone światło; zbyt mało światła = bledsze barwy.",
+    "water": "Podłoże lekko wilgotne, nie dopuszczaj do całkowitego wyschnięcia.",
+    "temperature": "18–24°C, lubi wyższą wilgotność powietrza."
+  },
+  {
+    "id": "Ponytail Palm (Beaucarnea recurvata)",
+    "name_pl": "Nolina odgięta (palma słoniowa)",
+    "short_desc": "Roślina o zgrubiałej nasadzie pnia i długich, wąskich liściach.",
+    "light": "Jasne, słoneczne stanowisko.",
+    "water": "Podlewaj rzadko, magazynuje wodę w pniu.",
+    "temperature": "18–26°C, znosi chwilowe przesuszenie."
+  },
+  {
+    "id": "Pothos (Ivy arum)",
+    "name_pl": "Epipremnum złociste (potos)",
+    "short_desc": "Pnącze o sercowatych liściach, łatwe w uprawie.",
+    "light": "Jasne, rozproszone światło; toleruje półcień.",
+    "water": "Podlewaj, gdy wierzch podłoża przeschnie.",
+    "temperature": "18–26°C, nie przepada za chłodem."
+  },
+  {
+    "id": "Prayer Plant (Maranta leuconeura)",
+    "name_pl": "Maranta",
+    "short_desc": "Roślina o dekoracyjnych liściach, składających się ku górze wieczorem.",
+    "light": "Półcień do jasnego, rozproszonego światła.",
+    "water": "Podłoże lekko wilgotne, najlepiej miękką, odstana wodą.",
+    "temperature": "18–26°C, wymaga wysokiej wilgotności powietrza."
+  },
+  {
+    "id": "Rattlesnake Plant (Calathea lancifolia)",
+    "name_pl": "Kalatea lancifolia",
+    "short_desc": "Kalatea o długich, pofalowanych liściach z ciemnym wzorem.",
+    "light": "Jasny półcień, bez bezpośredniego słońca.",
+    "water": "Podłoże stale lekko wilgotne, używaj miękkiej wody.",
+    "temperature": "18–26°C, nie toleruje suchego powietrza."
+  },
+  {
+    "id": "Rubber Plant (Ficus elastica)",
+    "name_pl": "Fikus sprężysty",
+    "short_desc": "Drzewko o dużych, skórzastych liściach, popularne w mieszkaniach.",
+    "light": "Jasne, rozproszone światło; znosi lekki półcień.",
+    "water": "Podlewaj umiarkowanie, gdy wierzch podłoża przeschnie.",
+    "temperature": "18–26°C, nie lubi gwałtownych zmian miejsca."
+  },
+  {
+    "id": "Sago Palm (Cycas revoluta)",
+    "name_pl": "Sagowiec odwinięty",
+    "short_desc": "Roślina przypominająca miniaturową palmę z pierzastymi liśćmi.",
+    "light": "Jasne, słoneczne stanowisko.",
+    "water": "Podlewaj umiarkowanie, pozwalając ziemi przeschnąć między podlewaniami.",
+    "temperature": "18–24°C, zimą może stać chłodniej."
+  },
+  {
+    "id": "Schefflera",
+    "name_pl": "Szeflera",
+    "short_desc": "Drzewko o dłoniasto złożonych liściach, łatwe w uprawie.",
+    "light": "Jasne, rozproszone światło; toleruje półcień.",
+    "water": "Podlewaj, gdy wierzchnia warstwa ziemi przeschnie.",
+    "temperature": "18–24°C, unikać przeciągów."
+  },
+  {
+    "id": "Snake plant (Sanseviera)",
+    "name_pl": "Sansewieria (wężownica)",
+    "short_desc": "Bardzo odporna roślina o pionowych, mieczowatych liściach.",
+    "light": "Od jasnego stanowiska do cienia, bardzo tolerancyjna.",
+    "water": "Podlewaj rzadko, szczególnie zimą; łatwo ją przelać.",
+    "temperature": "15–28°C, znosi suche powietrze."
+  },
+  {
+    "id": "Tradescantia",
+    "name_pl": "Trzykrotka",
+    "short_desc": "Roślina o płożących lub zwieszających pędach i barwnych liściach.",
+    "light": "Jasne, rozproszone światło; zbyt mało światła = bledsze barwy.",
+    "water": "Podłoże lekko wilgotne, nie dopuszczaj do całkowitego wyschnięcia.",
+    "temperature": "18–24°C, lubi wyższą wilgotność."
+  },
+  {
+    "id": "Tulip",
+    "name_pl": "Tulipan",
+    "short_desc": "Cebulowa roślina o charakterystycznych, kolorowych kwiatach.",
+    "light": "Jasne, słoneczne stanowisko.",
+    "water": "Podlewaj umiarkowanie, szczególnie w okresie kwitnienia.",
+    "temperature": "Lubi chłód; w gruncie zimuje jako cebula."
+  },
+  {
+    "id": "Venus Flytrap",
+    "name_pl": "Muchołówka amerykańska",
+    "short_desc": "Mięsożerna roślina o pułapkowych liściach reagujących na dotyk.",
+    "light": "Bardzo jasne stanowisko, najlepiej kilka godzin słońca dziennie.",
+    "water": "Podlewaj wodą destylowaną lub deszczówką, ziemia powinna być stale wilgotna.",
+    "temperature": "Latem 20–30°C, zimą wymaga chłodnego spoczynku."
+  },
+  {
+    "id": "Yucca",
+    "name_pl": "Jukka",
+    "short_desc": "Roślina o sztywnych, mieczowatych liściach na zdrewniałym pniu.",
+    "light": "Jasne, słoneczne stanowisko.",
+    "water": "Podlewaj umiarkowanie, pozwalając podłożu przeschnąć.",
+    "temperature": "18–26°C, zimą może stać chłodniej przy rzadszym podlewaniu."
+  },
+  {
+    "id": "ZZ Plant (Zamioculcas zamiifolia)",
+    "name_pl": "Zamiokulkas zamiolistny",
+    "short_desc": "Bardzo odporna roślina o błyszczących, mięsistych liściach.",
+    "light": "Od półcienia do jasnego, rozproszonego światła.",
+    "water": "Podlewaj rzadko, pozwalając ziemi dobrze przeschnąć.",
+    "temperature": "18–26°C, dobrze znosi suche powietrze."
+  }
+]
