@@ -7,13 +7,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <LinearLayout
-        android:orientation="vertical"
-        android:background="@drawable/main_card_background"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:elevation="4dp"
-        android:padding="16dp">
+
 
         <TextView
             android:id="@+id/tvHistoryTitle"
@@ -37,7 +31,5 @@
             android:layout_height="0dp"
             android:layout_marginTop="8dp"
             android:layout_weight="1" />
-
-    </LinearLayout>
 
 </LinearLayout>

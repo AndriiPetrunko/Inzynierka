@@ -7,15 +7,6 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-
-    <LinearLayout
-        android:orientation="vertical"
-        android:background="@drawable/main_card_background"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:elevation="4dp"
-        android:padding="16dp">
-
         <TextView
             android:id="@+id/tvTitle"
             android:layout_width="wrap_content"
@@ -76,8 +67,5 @@
                 android:textColor="@color/textSecondary" />
 
         </ScrollView>
-
-
-    </LinearLayout>
 
 </LinearLayout>

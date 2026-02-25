@@ -41,7 +41,7 @@ class RegisterActivity : AppCompatActivity() {
             val ok = AuthManager.registerUser(this, email, password)
             if (ok) {
                 tvMessage.text = "Konto utworzone. Możesz się zalogować."
-                finish() // wróc do ekranu logowania (LoginActivity)
+                finish()
             } else {
                 tvMessage.text = "Użytkownik o takim e-mailu już istnieje"
             }
