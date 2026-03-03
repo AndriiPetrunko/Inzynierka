@@ -32,15 +32,13 @@ class MainActivity : AppCompatActivity() {
                     if (bitmap != null) {
                         imageView.setImageBitmap(bitmap)
 
-                        // 🔥 TU JEST KLASYFIKACJA
                         val result = classifier.classify(bitmap)
 
 // opis z JSON-a
                         val info = PlantInfoRepository.getById(this, result.label)
 
                         val builder = StringBuilder()
-                        builder.append("Roślina: ${result.label}\n")
-                        builder.append("Pewność: ${"%.2f".format(result.confidence)}\n\n")
+                        builder.append("Roślina: ${result.label}\n\n")
 
                         if (info != null) {
                             builder.append("Nazwa: ${info.name_pl}\n")
@@ -62,8 +60,8 @@ class MainActivity : AppCompatActivity() {
                                 context = this,
                                 userEmail = user,
                                 label = result.label,
-                                confidence = result.confidence,
-                                source = "galeria"
+                                source = "galeria",
+                                bitmap = bitmap
                             )
                         }
 
@@ -90,8 +88,7 @@ class MainActivity : AppCompatActivity() {
                     val info = PlantInfoRepository.getById(this, result.label)
 
                     val builder = StringBuilder()
-                    builder.append("Roślina: ${result.label}\n")
-                    builder.append("Pewność: ${"%.2f".format(result.confidence)}\n\n")
+                    builder.append("Roślina: ${result.label}\n\n")
 
                     if (info != null) {
                         builder.append("Nazwa: ${info.name_pl}\n")
@@ -113,8 +110,8 @@ class MainActivity : AppCompatActivity() {
                             context = this,
                             userEmail = user,
                             label = result.label,
-                            confidence = result.confidence,
-                            source = "kamera"
+                            source = "kamera",
+                            bitmap = bitmap
                         )
                     }
 
@@ -143,29 +140,15 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        val toolbar: androidx.appcompat.widget.Toolbar = findViewById(R.id.toolbar)
+        setSupportActionBar(toolbar)
+
         imageView = findViewById(R.id.imageView)
         tvResult = findViewById(R.id.tvResult)
+
         val btnSelectImage: Button = findViewById(R.id.btnSelectImage)
         val btnTakePhoto: Button = findViewById(R.id.btnTakePhoto)
-        val btnLogout: Button = findViewById(R.id.btnLogout)
-        val btnHistory: Button = findViewById(R.id.btnHistory)
 
-        btnHistory.setOnClickListener {
-            val intent = Intent(this, HistoryActivity::class.java)
-            startActivity(intent)
-        }
-
-        btnLogout.setOnClickListener {
-            AuthManager.logout(this)
-
-            val intent = Intent(this, LoginActivity::class.java)
-            startActivity(intent)
-
-            finish() // zamyka MainActivity – nie wrócisz przyciskiem Back
-        }
-
-
-        // 🔧 Inicjalizacja klasyfikatora (ładuje model z assets)
         classifier = PlantClassifier(this)
 
         btnSelectImage.setOnClickListener {
@@ -174,6 +157,29 @@ class MainActivity : AppCompatActivity() {
 
         btnTakePhoto.setOnClickListener {
             openCamera()
+        }
+    }
+
+
+
+    override fun onCreateOptionsMenu(menu: android.view.Menu): Boolean {
+        menuInflater.inflate(R.menu.main_menu, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.action_history -> {
+                startActivity(android.content.Intent(this, HistoryActivity::class.java))
+                true
+            }
+            R.id.action_logout -> {
+                AuthManager.logout(this)
+                startActivity(android.content.Intent(this, LoginActivity::class.java))
+                finish()
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
         }
     }
 

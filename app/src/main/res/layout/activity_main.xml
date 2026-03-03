@@ -1,45 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/rootMain"
     android:orientation="vertical"
-    android:gravity="center"
     android:background="@color/screenBackground"
-    android:padding="16dp"
+    android:fitsSystemWindows="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-        <TextView
-            android:id="@+id/tvTitle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Rozpoznawanie roślin"
-            android:textSize="20sp"
-            android:textStyle="bold"
-            android:textColor="@color/textPrimary"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="16dp" />
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/colorPrimary"
+        app:title="PlantsID"
+        app:titleTextColor="@android:color/white"
+        app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="16dp"
+        android:paddingBottom="24dp"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
         <Button
             android:id="@+id/btnSelectImage"
             style="@style/AppButton"
-            android:text="Wybierz zdjęcie z galerii" />
+            android:text="Wybierz zdjęcie z galerii"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp" />
 
         <Button
             android:id="@+id/btnTakePhoto"
             style="@style/AppSecondaryButton"
             android:text="Zrób zdjęcie"
-            android:layout_marginTop="8dp" />
-
-        <Button
-            android:id="@+id/btnHistory"
-            style="@style/AppButton"
-            android:text="Historia"
-            android:layout_marginTop="8dp" />
-
-        <Button
-            android:id="@+id/btnLogout"
-            style="@style/AppSecondaryButton"
-            android:text="Wyloguj"
-            android:layout_marginTop="8dp" />
+            android:layout_marginTop="8dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp" />
 
         <ImageView
             android:id="@+id/imageView"
@@ -56,7 +57,8 @@
             android:layout_height="0dp"
             android:layout_weight="1"
             android:layout_marginTop="16dp"
-            android:scrollbars="none">
+            android:scrollbars="none"
+            android:fillViewport="true">
 
             <TextView
                 android:id="@+id/tvResult"
@@ -65,7 +67,8 @@
                 android:text="Wynik pojawi się tutaj"
                 android:textSize="14sp"
                 android:textColor="@color/textSecondary" />
-
         </ScrollView>
+
+    </LinearLayout>
 
 </LinearLayout>
