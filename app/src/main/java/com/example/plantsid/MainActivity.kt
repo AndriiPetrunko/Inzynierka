@@ -1,28 +1,43 @@
 package com.example.plantsid
 
+import android.Manifest
+import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
+import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
-import android.util.Log
+import androidx.appcompat.widget.Toolbar
 import java.io.InputStream
-import android.content.Intent
-import android.widget.ScrollView
-
-
 
 class MainActivity : AppCompatActivity() {
 
+    // UI
     private lateinit var imageView: ImageView
-    private lateinit var tvResult: TextView
 
+    private lateinit var cardWelcome: View
+    private lateinit var layoutResult: View
+
+    private lateinit var tvPlantName: TextView
+    private lateinit var tvPlantNamePl: TextView
+    private lateinit var tvDesc: TextView
+    private lateinit var tvLight: TextView
+    private lateinit var tvWater: TextView
+    private lateinit var tvTemp: TextView
+
+    private lateinit var btnSelectImage: Button
+    private lateinit var btnTakePhoto: Button
+
+    // Model
     private lateinit var classifier: PlantClassifier
 
-    // Wybór zdjęcia z galerii
+    // --- GALERIA ---
     private val pickImageLauncher =
         registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
             uri?.let {
@@ -30,109 +45,37 @@ class MainActivity : AppCompatActivity() {
                     val inputStream: InputStream? = contentResolver.openInputStream(it)
                     val bitmap = BitmapFactory.decodeStream(inputStream)
                     if (bitmap != null) {
-                        imageView.setImageBitmap(bitmap)
-
-                        val result = classifier.classify(bitmap)
-
-// opis z JSON-a
-                        val info = PlantInfoRepository.getById(this, result.label)
-
-                        val builder = StringBuilder()
-                        builder.append("Roślina: ${result.label}\n\n")
-
-                        if (info != null) {
-                            builder.append("Nazwa: ${info.name_pl}\n")
-                            builder.append("Opis: ${info.short_desc}\n")
-                            builder.append("Światło: ${info.light}\n")
-                            builder.append("Podlewanie: ${info.water}\n")
-                            builder.append("Temperatura: ${info.temperature}\n")
-                        } else {
-                            builder.append("Brak dodatkowych informacji o tej roślinie.\n")
-                        }
-
-                        tvResult.text = builder.toString()
-                        val scroll: ScrollView = findViewById(R.id.scrollResult)
-                        scroll.post { scroll.scrollTo(0, 0) }
-
-                        val user = AuthManager.getCurrentUser(this)
-                        if (user != null) {
-                            HistoryManager.addEntry(
-                                context = this,
-                                userEmail = user,
-                                label = result.label,
-                                source = "galeria",
-                                bitmap = bitmap
-                            )
-                        }
-
+                        onBitmapReady(bitmap, source = "galeria")
                     } else {
-                        tvResult.text = "Nie udało się odczytać obrazu"
+                        showErrorState("Nie udało się odczytać obrazu")
                     }
                 } catch (e: Exception) {
-                    e.printStackTrace()
-                    tvResult.text = "Błąd podczas klasyfikacji (galeria):\n${e.localizedMessage ?: e.toString()}"
+                    showErrorState("Błąd (galeria): ${e.localizedMessage ?: e.toString()}")
                 }
             }
         }
 
-    // Aparat (zdjęcie podglądu jako Bitmap)
+    // --- KAMERA (preview bitmap) ---
     private val takePictureLauncher =
         registerForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap: Bitmap? ->
             if (bitmap != null) {
                 try {
-                    imageView.setImageBitmap(bitmap)
-
-                    // 🔥 KLASYFIKACJA
-                    val result = classifier.classify(bitmap)
-
-                    val info = PlantInfoRepository.getById(this, result.label)
-
-                    val builder = StringBuilder()
-                    builder.append("Roślina: ${result.label}\n\n")
-
-                    if (info != null) {
-                        builder.append("Nazwa: ${info.name_pl}\n")
-                        builder.append("Opis: ${info.short_desc}\n")
-                        builder.append("Światło: ${info.light}\n")
-                        builder.append("Podlewanie: ${info.water}\n")
-                        builder.append("Temperatura: ${info.temperature}\n")
-                    } else {
-                        builder.append("Brak dodatkowych informacji o tej roślinie.\n")
-                    }
-
-                    tvResult.text = builder.toString()
-                    val scroll: ScrollView = findViewById(R.id.scrollResult)
-                    scroll.post { scroll.scrollTo(0, 0) }
-
-                    val user = AuthManager.getCurrentUser(this)
-                    if (user != null) {
-                        HistoryManager.addEntry(
-                            context = this,
-                            userEmail = user,
-                            label = result.label,
-                            source = "kamera",
-                            bitmap = bitmap
-                        )
-                    }
-
-
+                    onBitmapReady(bitmap, source = "kamera")
                 } catch (e: Exception) {
-                    e.printStackTrace()
-                    tvResult.text = "Błąd podczas klasyfikacji (aparat):\n${e.localizedMessage ?: e.toString()}"
+                    showErrorState("Błąd (aparat): ${e.localizedMessage ?: e.toString()}")
                 }
-
             } else {
-                tvResult.text = "Nie udało się zrobić zdjęcia"
+                showErrorState("Nie udało się zrobić zdjęcia")
             }
         }
 
-    // Zgoda na aparat
+    // --- PERMISSION CAMERA ---
     private val cameraPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
             if (isGranted) {
                 openCameraInternal()
             } else {
-                tvResult.text = "Brak zgody na użycie aparatu"
+                showErrorState("Brak zgody na użycie aparatu")
             }
         }
 
@@ -140,58 +83,141 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val toolbar: androidx.appcompat.widget.Toolbar = findViewById(R.id.toolbar)
+        // Toolbar
+        val toolbar: Toolbar = findViewById(R.id.toolbar)
         setSupportActionBar(toolbar)
 
+        // Views
         imageView = findViewById(R.id.imageView)
-        tvResult = findViewById(R.id.tvResult)
 
-        val btnSelectImage: Button = findViewById(R.id.btnSelectImage)
-        val btnTakePhoto: Button = findViewById(R.id.btnTakePhoto)
+        cardWelcome = findViewById(R.id.cardWelcome)
+        layoutResult = findViewById(R.id.layoutResult)
 
+        tvPlantName = findViewById(R.id.tvPlantName)
+        tvPlantNamePl = findViewById(R.id.tvPlantNamePl)
+        tvDesc = findViewById(R.id.tvDesc)
+        tvLight = findViewById(R.id.tvLight)
+        tvWater = findViewById(R.id.tvWater)
+        tvTemp = findViewById(R.id.tvTemp)
+
+        btnSelectImage = findViewById(R.id.btnSelectImage)
+        btnTakePhoto = findViewById(R.id.btnTakePhoto)
+
+        // Classifier
         classifier = PlantClassifier(this)
 
-        btnSelectImage.setOnClickListener {
-            pickImageFromGallery()
-        }
+        // Start state: show welcome, hide result
+        showWelcomeState()
 
-        btnTakePhoto.setOnClickListener {
-            openCamera()
-        }
+        // Buttons
+        btnSelectImage.setOnClickListener { pickImageFromGallery() }
+        btnTakePhoto.setOnClickListener { openCamera() }
     }
 
-
-
-    override fun onCreateOptionsMenu(menu: android.view.Menu): Boolean {
+    // ----- MENU TOOLBAR -----
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.main_menu, menu)
         return true
     }
 
-    override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
         return when (item.itemId) {
             R.id.action_history -> {
-                startActivity(android.content.Intent(this, HistoryActivity::class.java))
+                startActivity(Intent(this, HistoryActivity::class.java))
                 true
             }
+
             R.id.action_logout -> {
                 AuthManager.logout(this)
-                startActivity(android.content.Intent(this, LoginActivity::class.java))
+                startActivity(Intent(this, LoginActivity::class.java))
                 finish()
                 true
             }
+
             else -> super.onOptionsItemSelected(item)
         }
     }
 
+    // ----- ACTIONS -----
     private fun pickImageFromGallery() {
         pickImageLauncher.launch("image/*")
     }
 
     private fun openCamera() {
-        cameraPermissionLauncher.launch(android.Manifest.permission.CAMERA)
+        cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
     }
 
     private fun openCameraInternal() {
         takePictureLauncher.launch(null)
+    }
+
+    // ----- UI HELPERS -----
+    private fun showWelcomeState() {
+        cardWelcome.visibility = View.VISIBLE
+        layoutResult.visibility = View.GONE
+    }
+
+    private fun showResultState() {
+        cardWelcome.visibility = View.GONE
+        layoutResult.visibility = View.VISIBLE
+    }
+
+    private fun showErrorState(message: String) {
+        // Zostawiamy welcome, ale możesz też chcieć przejść do result i pokazać błąd
+        // Ja robię: welcome zostaje, a w razie potrzeby możesz dodać Toast.
+        // Minimalnie: pokaż result i wpisz błąd w opis.
+        showResultState()
+        tvPlantName.text = "Błąd"
+        tvPlantNamePl.text = ""
+        tvDesc.text = message
+        tvLight.text = ""
+        tvWater.text = ""
+        tvTemp.text = ""
+    }
+
+    // ----- MAIN FLOW: bitmap -> classify -> fill UI -> history -----
+    private fun onBitmapReady(bitmap: Bitmap, source: String) {
+        // pokaż zdjęcie
+        imageView.setImageBitmap(bitmap)
+
+        // klasyfikacja
+        val result = classifier.classify(bitmap)
+
+        // info z JSON
+        val info = PlantInfoRepository.getById(this, result.label)
+
+        // przełącz ekran
+        showResultState()
+
+        // uzupełnij UI
+        tvPlantName.text = result.label
+
+        if (info != null) {
+            tvPlantNamePl.text = info.name_pl
+            tvDesc.text = info.short_desc
+
+            tvLight.text = "☀  ${info.light}"
+            tvWater.text = "💧  ${info.water}"
+            tvTemp.text = "🌡  ${info.temperature}"
+        } else {
+            tvPlantNamePl.text = ""
+            tvDesc.text = "Brak dodatkowych informacji o tej roślinie."
+            tvLight.text = ""
+            tvWater.text = ""
+            tvTemp.text = ""
+        }
+
+        // zapis historii (z miniaturką)
+        val user = AuthManager.getCurrentUser(this)
+        if (user != null) {
+            // Jeśli masz wersję HistoryManager bez confidence — usuń confidence = ...
+            HistoryManager.addEntry(
+                context = this,
+                userEmail = user,
+                label = result.label,
+                source = source,
+                bitmap = bitmap
+            )
+        }
     }
 }

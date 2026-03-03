@@ -7,8 +7,9 @@
         <item name="colorSecondary">@color/colorAccent</item>
         <item name="colorOnSecondary">@color/textPrimary</item>
 
-        <item name="android:windowBackground">@color/screenBackground</item>
+        <item name="android:windowBackground">@drawable/bg_app</item>
     </style>
 
     <style name="Theme.PlantsId" parent="Base.Theme.PlantsId" />
+
 </resources>
