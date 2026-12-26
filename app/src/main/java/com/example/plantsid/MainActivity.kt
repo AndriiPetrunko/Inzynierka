@@ -14,7 +14,7 @@ import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
-import java.io.InputStream
+import androidx.activity.OnBackPressedCallback
 
 class MainActivity : AppCompatActivity() {
 
@@ -30,52 +30,78 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvLight: TextView
     private lateinit var tvWater: TextView
     private lateinit var tvTemp: TextView
+    private lateinit var tvPhotoError: TextView
 
     private lateinit var btnSelectImage: Button
     private lateinit var btnTakePhoto: Button
+    private lateinit var btnNewScan: Button
 
-    // Model
     private lateinit var classifier: PlantClassifier
+    private val backToWelcome = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() {
+            showWelcomeState()
+        }
+    }
 
-    // --- GALERIA ---
     private val pickImageLauncher =
-        registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-            uri?.let {
-                try {
-                    val inputStream: InputStream? = contentResolver.openInputStream(it)
-                    val bitmap = BitmapFactory.decodeStream(inputStream)
-                    if (bitmap != null) {
-                        onBitmapReady(bitmap, source = "galeria")
-                    } else {
-                        showErrorState("Nie udało się odczytać obrazu")
+        registerForActivityResult(
+            ActivityResultContracts.GetContent()
+        ) { uri ->
+
+            if (uri == null) {
+                showWelcomeState()
+                return@registerForActivityResult
+            }
+
+            try {
+                val bitmap = contentResolver
+                    .openInputStream(uri)?.use {
+                        BitmapFactory.decodeStream(it)
                     }
-                } catch (e: Exception) {
-                    showErrorState("Błąd (galeria): ${e.localizedMessage ?: e.toString()}")
+
+                if (bitmap == null) {
+                    showErrorState(
+                        "Nie udało się odczytać zdjęcia. Wybierz inny plik."
+                    )
+                    return@registerForActivityResult
                 }
+
+                onBitmapReady(bitmap, source = "galeria")
+
+            } catch (e: Exception) {
+                showErrorState(
+                    "Nie udało się przetworzyć zdjęcia. Spróbuj ponownie."
+                )
             }
         }
 
-    // --- KAMERA (preview bitmap) ---
     private val takePictureLauncher =
-        registerForActivityResult(ActivityResultContracts.TakePicturePreview()) { bitmap: Bitmap? ->
-            if (bitmap != null) {
-                try {
-                    onBitmapReady(bitmap, source = "kamera")
-                } catch (e: Exception) {
-                    showErrorState("Błąd (aparat): ${e.localizedMessage ?: e.toString()}")
-                }
-            } else {
-                showErrorState("Nie udało się zrobić zdjęcia")
+        registerForActivityResult(
+            ActivityResultContracts.TakePicturePreview()
+        ) { bitmap: Bitmap? ->
+
+            if (bitmap == null) {
+                showWelcomeState()
+                return@registerForActivityResult
+            }
+
+            try {
+                onBitmapReady(bitmap, source = "kamera")
+            } catch (e: Exception) {
+                showErrorState(
+                    "Nie udało się przetworzyć zdjęcia. Spróbuj ponownie."
+                )
             }
         }
 
-    // --- PERMISSION CAMERA ---
     private val cameraPermissionLauncher =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { isGranted ->
             if (isGranted) {
                 openCameraInternal()
             } else {
-                showErrorState("Brak zgody na użycie aparatu")
+                showErrorState(
+                    "Brak dostępu do aparatu. Możesz wybrać zdjęcie z galerii."
+                )
             }
         }
 
@@ -102,9 +128,12 @@ class MainActivity : AppCompatActivity() {
 
         btnSelectImage = findViewById(R.id.btnSelectImage)
         btnTakePhoto = findViewById(R.id.btnTakePhoto)
+        btnNewScan = findViewById(R.id.btnNewScan)
+        tvPhotoError = findViewById(R.id.tvPhotoError)
 
         // Classifier
         classifier = PlantClassifier(this)
+        onBackPressedDispatcher.addCallback(this, backToWelcome)
 
         // Start state: show welcome, hide result
         showWelcomeState()
@@ -112,6 +141,9 @@ class MainActivity : AppCompatActivity() {
         // Buttons
         btnSelectImage.setOnClickListener { pickImageFromGallery() }
         btnTakePhoto.setOnClickListener { openCamera() }
+        btnNewScan.setOnClickListener {
+            showWelcomeState()
+        }
     }
 
     // ----- MENU TOOLBAR -----
@@ -138,7 +170,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    // ----- ACTIONS -----
     private fun pickImageFromGallery() {
         pickImageLauncher.launch("image/*")
     }
@@ -151,45 +182,46 @@ class MainActivity : AppCompatActivity() {
         takePictureLauncher.launch(null)
     }
 
-    // ----- UI HELPERS -----
     private fun showWelcomeState() {
         cardWelcome.visibility = View.VISIBLE
         layoutResult.visibility = View.GONE
+
+        imageView.setImageDrawable(null)
+
+        tvPhotoError.text = ""
+        tvPhotoError.visibility = View.GONE
+
+        findViewById<android.widget.ScrollView>(
+            R.id.scrollMain
+        ).scrollTo(0, 0)
+
+        backToWelcome.isEnabled = false
     }
 
     private fun showResultState() {
         cardWelcome.visibility = View.GONE
         layoutResult.visibility = View.VISIBLE
+
+        backToWelcome.isEnabled = true
     }
 
     private fun showErrorState(message: String) {
-        // Zostawiamy welcome, ale możesz też chcieć przejść do result i pokazać błąd
-        // Ja robię: welcome zostaje, a w razie potrzeby możesz dodać Toast.
-        // Minimalnie: pokaż result i wpisz błąd w opis.
-        showResultState()
-        tvPlantName.text = "Błąd"
-        tvPlantNamePl.text = ""
-        tvDesc.text = message
-        tvLight.text = ""
-        tvWater.text = ""
-        tvTemp.text = ""
-    }
+        showWelcomeState()
 
-    // ----- MAIN FLOW: bitmap -> classify -> fill UI -> history -----
+        tvPhotoError.text = message
+        tvPhotoError.visibility = View.VISIBLE
+
+        backToWelcome.isEnabled = true
+    }
     private fun onBitmapReady(bitmap: Bitmap, source: String) {
-        // pokaż zdjęcie
         imageView.setImageBitmap(bitmap)
 
-        // klasyfikacja
         val result = classifier.classify(bitmap)
 
-        // info z JSON
         val info = PlantInfoRepository.getById(this, result.label)
 
-        // przełącz ekran
         showResultState()
 
-        // uzupełnij UI
         tvPlantName.text = result.label
 
         if (info != null) {
@@ -207,10 +239,8 @@ class MainActivity : AppCompatActivity() {
             tvTemp.text = ""
         }
 
-        // zapis historii (z miniaturką)
         val user = AuthManager.getCurrentUser(this)
         if (user != null) {
-            // Jeśli masz wersję HistoryManager bez confidence — usuń confidence = ...
             HistoryManager.addEntry(
                 context = this,
                 userEmail = user,

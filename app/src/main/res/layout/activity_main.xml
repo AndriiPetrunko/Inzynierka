@@ -73,6 +73,17 @@
                         android:gravity="center"
                         android:layout_marginTop="8dp"
                         android:layout_marginBottom="16dp" />
+                    <TextView
+                        android:id="@+id/tvPhotoError"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textColor="#B71C1C"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:gravity="center"
+                        android:layout_marginBottom="16dp"
+                        android:accessibilityLiveRegion="polite"
+                        android:visibility="gone" />
 
                     <Button
                         android:id="@+id/btnTakePhoto"
@@ -103,6 +114,13 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:visibility="gone">
+                <Button
+                    android:id="@+id/btnNewScan"
+                    style="@style/AppSecondaryButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Rozpoznaj kolejną roślinę"
+                    android:layout_marginBottom="12dp" />
 
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
