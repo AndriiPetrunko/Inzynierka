@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F1F6F2"
+    android:fitsSystemWindows="true">
+
+    <!-- Pasek nawigacji -->
+
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarMyPlants"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:minHeight="?attr/actionBarSize"
+        android:background="#256443"
+        android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+        app:title="Moje rośliny"
+        app:titleTextColor="#FFFFFF"
+        app:subtitleTextColor="#D8EDE0"
+        app:navigationIcon="@android:drawable/ic_menu_close_clear_cancel"
+        app:navigationContentDescription="Zamknij kolekcję" />
+
+    <!-- Przycisk dodawania -->
+
+    <Button
+        android:id="@+id/btnAddMyPlant"
+        style="@style/AppButton"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="12dp"
+        android:text="+ Dodaj roślinę"
+        android:textSize="17sp"
+        android:enabled="false"
+        app:backgroundTint="#256443"
+        app:cornerRadius="16dp" />
+
+    <!-- Lista oraz komunikaty -->
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <ListView
+            android:id="@+id/listMyPlants"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="20dp"
+            android:clipToPadding="false"
+            android:divider="@android:color/transparent"
+            android:dividerHeight="12dp"
+            android:visibility="gone" />
+
+        <ProgressBar
+            android:id="@+id/progressMyPlants"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="center"
+            android:indeterminateTint="#256443" />
+
+        <!-- Brak roślin -->
+
+        <ScrollView
+            android:id="@+id/layoutEmptyMyPlants"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="28dp">
+
+                <ImageView
+                    android:layout_width="200dp"
+                    android:layout_height="200dp"
+                    android:src="@drawable/ic_welcome_plant"
+                    android:scaleType="centerInside"
+                    android:contentDescription="@null" />
+
+                <TextView
+                    android:id="@+id/tvMyPlantsEmptyTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:text="Twoja kolekcja jest pusta"
+                    android:textColor="#173B2A"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:gravity="center" />
+
+                <TextView
+                    android:id="@+id/tvMyPlantsEmptyDescription"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Dodaj swoją pierwszą roślinę i zacznij zarządzać jej pielęgnacją."
+                    android:textSize="16sp"
+                    android:textColor="#52665C"
+                    android:lineSpacingExtra="3dp"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+        </ScrollView>
+
+    </FrameLayout>
+
+</LinearLayout>

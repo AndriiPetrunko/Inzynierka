@@ -1,17 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-<menu xmlns:android="http://schemas.android.com/apk/res/android"
+
+<menu
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Historia rozpoznań -->
 
     <item
         android:id="@+id/action_history"
         android:title="Historia"
         android:icon="@drawable/ic_history"
+        android:orderInCategory="1"
         app:showAsAction="ifRoom" />
+
+    <!-- Encyklopedia -->
+
+    <item
+        android:id="@+id/action_encyclopedia"
+        android:title="Encyklopedia"
+        android:orderInCategory="2"
+        app:actionProviderClass="com.example.plantsid.EncyclopediaActionProvider"
+        app:showAsAction="ifRoom" />
+
+    <!-- Moje rośliny -->
+
+    <item
+        android:id="@+id/action_my_plants"
+        android:title="Moje rośliny"
+        android:orderInCategory="3"
+        app:actionProviderClass="com.example.plantsid.MyPlantsActionProvider"
+        app:showAsAction="never" />
+
+    <!-- Wylogowanie -->
 
     <item
         android:id="@+id/action_logout"
         android:title="Wyloguj"
+        android:orderInCategory="4"
         android:icon="@drawable/ic_logout"
-        app:showAsAction="ifRoom" />
+        app:showAsAction="never" />
 
 </menu>

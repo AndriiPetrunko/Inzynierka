@@ -7,34 +7,76 @@ object PlantInfoRepository {
 
     private var cache: Map<String, PlantInfo>? = null
 
-    fun getById(context: Context, id: String): PlantInfo? {
-        if (cache == null) {
-            load(context)
-        }
-        return cache?.get(id)
+    // Pobranie informacji o pojedynczej roślinie
+    fun getById(
+        context: Context,
+        id: String
+    ): PlantInfo? {
+
+        return getPlants(context)[id]
     }
 
-    private fun load(context: Context) {
-        val json = context.assets.open("plant_info.json")
-            .bufferedReader()
-            .use { it.readText() }
+    // Pobranie wszystkich roślin
+    fun getAll(
+        context: Context
+    ): List<PlantInfo> {
 
-        val array = JSONArray(json)
-        val map = mutableMapOf<String, PlantInfo>()
+        return getPlants(context)
+            .values
+            .toList()
+    }
 
-        for (i in 0 until array.length()) {
-            val o = array.getJSONObject(i)
-            val info = PlantInfo(
-                id = o.getString("id"),
-                name_pl = o.getString("name_pl"),
-                short_desc = o.getString("short_desc"),
-                light = o.getString("light"),
-                water = o.getString("water"),
-                temperature = o.getString("temperature")
-            )
-            map[info.id] = info
+    // Pobranie liczby dostępnych roślin
+    fun getCount(context: Context): Int {
+
+        return getPlants(context).size
+    }
+
+    // Wczytywanie danych tylko przy pierwszym użyciu
+    @Synchronized
+    private fun getPlants(
+        context: Context
+    ): Map<String, PlantInfo> {
+
+        cache?.let {
+            return it
         }
 
-        cache = map
+        val json = context.applicationContext.assets
+            .open("plant_info.json")
+            .bufferedReader(Charsets.UTF_8)
+            .use {
+                it.readText()
+            }
+
+        val array = JSONArray(json)
+
+        val plants = linkedMapOf<String, PlantInfo>()
+
+        for (i in 0 until array.length()) {
+
+            val obj = array.getJSONObject(i)
+
+            val plant = PlantInfo(
+
+                id = obj.getString("id"),
+
+                name_pl = obj.getString("name_pl"),
+
+                short_desc = obj.getString("short_desc"),
+
+                light = obj.getString("light"),
+
+                water = obj.getString("water"),
+
+                temperature = obj.getString("temperature")
+            )
+
+            plants[plant.id] = plant
+        }
+
+        cache = plants
+
+        return plants
     }
 }
